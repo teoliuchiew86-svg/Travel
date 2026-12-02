@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>China Family Trip Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f5f0;--card:#fff;--ink:#1c2a2e;--mut:#5d6b6e;--line:#dcdad0;--jade:#1f7a66;--jadeb:#e0f0ea;--per:#c9601a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14201f;--card:#1c2c2b;--ink:#eaf0ee;--mut:#9db0ac;--line:#2f4442;--jade:#4cc3a6;--jadeb:#21403a;--per:#f09450}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI","PingFang SC","Noto Sans SC",sans-serif}
+.w{max-width:960px;margin:0 auto;padding:16px}
+h1,h2{font-family:Fraunces,Georgia,serif;margin:0}
+h1{font-size:28px}h2{font-size:20px;margin:18px 0 8px}
+.sub{color:var(--mut);margin:4px 0 14px}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:14px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;padding-top:6px}
+.tabs button{border:0;background:none;color:var(--mut);font:600 15px inherit;padding:10px 14px;cursor:pointer;border-bottom:3px solid transparent}
+.tabs button.on{color:var(--jade);border-color:var(--jade)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+input,select,textarea,button{font:inherit;color:var(--ink)}
+input,select,textarea{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-width:0}
+input[type=search]{flex:1 1 180px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:5px 12px;cursor:pointer;font-size:14px}
+.chip.on{background:var(--jade);border-color:var(--jade);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.card b{font-size:16px}.cn{color:var(--per);font-size:15px}
+.tag{font-size:12px;background:var(--jadeb);color:var(--jade);border-radius:4px;padding:1px 7px;align-self:flex-start}
+.tip{color:var(--mut);font-size:13px}
+.row{display:flex;gap:6px;margin-top:auto;padding-top:4px;flex-wrap:wrap}
+.btn{border:1px solid var(--jade);background:var(--jade);color:#fff;border-radius:8px;padding:6px 12px;cursor:pointer}
+.btn.o{background:none;color:var(--jade)}.btn.s{padding:3px 8px;font-size:13px}
+.btn.d{border-color:#b3362b;color:#b3362b;background:none}
+.days{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;align-items:center}
+.item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px;display:grid;grid-template-columns:90px 1fr;gap:8px}
+.item input[type=time]{width:90px}
+.item .nt{width:100%;margin-top:4px}
+.empty{color:var(--mut);padding:20px;border:1px dashed var(--line);border-radius:10px;text-align:center}
+form.add{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.tools div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+.hide{display:none}
+.ex{display:flex;justify-content:space-between;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:6px;align-items:center}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;background:var(--card)}td,th{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.big{font:700 24px Fraunces,Georgia,serif}
+@media print{.tabs,.bar,.chips,.btn,.days button,.noprint{display:none!important}body{background:#fff;color:#000}.item{break-inside:avoid}#p-plan{display:block!important}.pv{display:block!important}}
+.pv{display:none}
+</style></head><body><div class="w">
+<h1>China family trip</h1>
+<p class="sub">Places, restaurants and food to choose from. Build your day-by-day plan and print it before you fly.</p>
+<div class="tabs"><button data-t="explore" class="on">Explore</button><button data-t="plan">My itinerary</button><button data-t="spend">Spending</button><button data-t="tips">Travel tips</button></div>
+
+<section id="p-explore">
+ <div class="bar"><input type="search" id="q" placeholder="Search place, food or Chinese name"><select id="city"></select><select id="addday" title="Add to day"></select></div>
+ <div class="chips" id="cats"></div>
+ <div class="grid" id="list"></div>
+ <h2>Add your own place</h2>
+ <form class="add" id="own">
+  <input name="name" placeholder="Place name" required><input name="cn" placeholder="Chinese name (optional)">
+  <input name="city" placeholder="City" required>
+  <select name="cat"><option>Attraction</option><option>Restaurant</option><option>Food</option><option>Shopping</option></select>
+  <input name="tip" placeholder="Note or tip"><button class="btn">Save to database</button>
+ </form>
+</section>
+
+<section id="p-plan" class="hide">
+ <div class="bar noprint"><label>Trip start <input type="date" id="start"></label><button class="btn o" id="print">Print itinerary</button></div>
+ <div class="days" id="days"></div>
+ <div id="items"></div>
+ <div class="bar noprint" style="margin-top:12px"><input id="custom" placeholder="Add a custom stop (hotel, flight, train…)" style="flex:1 1 220px"><button class="btn" id="addc">Add to this day</button></div>
+</section>
+
+<section id="p-spend" class="hide">
+ <div class="bar noprint"><label>Exchange rate: 1 ¥ = RM <input type="number" step="0.01" min="0.01" id="rate" style="width:90px"></label><span class="tip">Update to the rate you get in China.</span></div>
+ <form class="add" id="spf">
+  <input name="amt" type="number" step="0.01" min="0" placeholder="Amount" required>
+  <select name="cur"><option>CNY</option><option>MYR</option></select>
+  <select name="cat" id="scat"></select>
+  <input name="desc" placeholder="What was it for?">
+  <select name="paid" id="paid"></select>
+  <input name="date" type="date" id="sdate">
+  <div id="split" style="grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px;align-items:center"></div>
+  <button class="btn">Save expense</button>
+ </form>
+ <div id="sp-out"></div>
+</section>
+
+<section id="p-tips" class="hide">
+ <div class="tools">
+  <div><b>Payments</b><p class="tip">Set up Alipay or WeChat Pay with an overseas card before you go. Many places prefer them to cash and cards.</p></div>
+  <div><b>Apps</b><p class="tip">Download Alipay, WeChat, Amap or Baidu Maps, DiDi for taxis, and a translator app. Save Chinese names from this portal to show drivers.</p></div>
+  <div><b>Internet</b><p class="tip">Google, WhatsApp and many Western apps are blocked. Get an eSIM or roaming plan with international access.</p></div>
+  <div><b>Tickets</b><p class="tip">Book the Forbidden City, Terracotta Army, Panda Base and high-speed trains ahead. Bring passports, as they are needed to enter.</p></div>
+  <div><b>Winter weather</b><p class="tip">December is very cold in Beijing and Xi’an, mild in Guangzhou. Pack layers, gloves and a hat for the north.</p></div>
+  <div><b>Food with family</b><p class="tip">Say “bu yao la” (不要辣) for no spice, “wei la” (微辣) for mild. Tell staff about allergies in Chinese and check halal needs per restaurant.</p></div>
+ </div>
+ <p class="tip">Always confirm visa rules, opening hours and ticket prices on official sources before travel, as details change.</p>
+</section>
+</div>
+<script>
+const D=[
+["Beijing","Attraction","Forbidden City","故宫","Imperial palace complex. Book timed tickets early; closed on Mondays."],
+["Beijing","Attraction","Mutianyu Great Wall","慕田峪长城","Quieter, family-friendly section with a cable car and toboggan down."],
+["Beijing","Attraction","Temple of Heaven","天坛","Park with beautiful halls. Locals exercise and play music in the morning."],
+["Beijing","Attraction","Summer Palace","颐和园","Lake and gardens. Allow half a day."],
+["Beijing","Attraction","Nanluoguxiang & Hutongs","南锣鼓巷","Old lanes for snacks and a pedicab or walking tour."],
+["Beijing","Restaurant","Quanjude Roast Duck","全聚德","Famous Peking duck chain since 1864. Reserve for dinner."],
+["Beijing","Restaurant","Siji Minfu","四季民福","Popular roast duck near the Forbidden City. Expect a queue."],
+["Beijing","Restaurant","Da Dong","大董","Modern, lighter style roast duck in a stylish setting."],
+["Beijing","Food","Jianbing","煎饼","Savoury crepe with egg, crackers and sauce. Classic breakfast."],
+["Beijing","Food","Zhajiangmian","炸酱面","Noodles with fermented soybean paste and fresh vegetables."],
+["Shanghai","Attraction","The Bund","外滩","Riverfront promenade. Best at night for the skyline view."],
+["Shanghai","Attraction","Yu Garden","豫园","Classical garden and bazaar. Go early to avoid crowds."],
+["Shanghai","Attraction","Shanghai Disneyland","上海迪士尼乐园","Good for families with kids. Book tickets in advance."],
+["Shanghai","Attraction","Oriental Pearl Tower","东方明珠","Landmark with observation decks."],
+["Shanghai","Restaurant","Din Tai Fung","鼎泰丰","Reliable xiaolongbao and sides for the whole family."],
+["Shanghai","Restaurant","Jia Jia Tang Bao","佳家汤包","Local soup dumpling shop. Simple and busy."],
+["Shanghai","Food","Xiaolongbao","小笼包","Soup dumplings. Bite a small hole first and sip the broth."],
+["Shanghai","Food","Shengjianbao","生煎包","Pan-fried pork buns with a crisp base."],
+["Shanghai","Food","Hongshao rou","红烧肉","Braised pork belly in sweet soy sauce, a local classic."],
+["Chengdu","Attraction","Chengdu Panda Base","成都大熊猫繁育研究基地","Pandas are most active in the morning. Arrive when it opens."],
+["Chengdu","Attraction","Kuanzhai Alley","宽窄巷子","Historic lanes with tea houses and snacks."],
+["Chengdu","Attraction","Jinli Ancient Street","锦里","Lantern-lit street for souvenirs and street food, best at dusk."],
+["Chengdu","Attraction","Leshan Giant Buddha","乐山大佛","Day trip from Chengdu by train and bus."],
+["Chengdu","Restaurant","Chen Mapo Tofu","陈麻婆豆腐","Home of the original mapo tofu. Very numbing and spicy."],
+["Chengdu","Restaurant","Long Chaoshou","龙抄手","Old-style wontons and Sichuan snacks."],
+["Chengdu","Restaurant","Shu Daxia Hotpot","蜀大侠火锅","Sichuan hotpot chain. Order a split pot with a mild side."],
+["Chengdu","Food","Dan dan noodles","担担面","Spicy noodles with minced pork and chilli oil."],
+["Chengdu","Food","Sichuan hotpot","四川火锅","Choose a clear broth for children."],
+["Xi’an","Attraction","Terracotta Army","兵马俑","Allow half a day. A guide or audio guide helps."],
+["Xi’an","Attraction","Ancient City Wall","西安城墙","Rent a bicycle and ride the top of the wall."],
+["Xi’an","Attraction","Big Wild Goose Pagoda","大雁塔","Evening fountain show in the square."],
+["Xi’an","Attraction","Muslim Quarter","回民街","Busy street food area with many Muslim-run stalls."],
+["Xi’an","Restaurant","Jia San Guantang Baozi","贾三灌汤包子","Famous soup-filled buns."],
+["Xi’an","Restaurant","Lao Sun Jia","老孙家","Known for paomo, torn flatbread in lamb soup."],
+["Xi’an","Food","Roujiamo","肉夹馍","Chinese-style burger with stewed meat in flatbread."],
+["Xi’an","Food","Biangbiang noodles","biangbiang面","Wide hand-pulled noodles with chilli oil."],
+["Xi’an","Food","Liangpi","凉皮","Cold wheat noodles, refreshing and tangy."],
+["Guangzhou","Attraction","Canton Tower","广州塔","Observation deck and night lights over the Pearl River."],
+["Guangzhou","Attraction","Shamian Island","沙面","Calm colonial-era buildings. Good for a walk."],
+["Guangzhou","Attraction","Chimelong Safari Park","长隆野生动物世界","Large zoo with pandas, good for children."],
+["Guangzhou","Restaurant","Tao Tao Ju","陶陶居","Traditional Cantonese tea house for dim sum."],
+["Guangzhou","Food","Dim sum","点心","Shrimp dumplings (har gow), siu mai and rice rolls."],
+["Guangzhou","Food","Wonton noodles","云吞面","Light broth with shrimp wontons."],
+["Guangzhou","Food","Double-skin milk pudding","双皮奶","Silky milk dessert served warm or cold."],
+["Guilin","Attraction","Li River cruise","漓江","Scenic boat ride past karst hills. Check winter water levels."],
+["Guilin","Attraction","Elephant Trunk Hill","象鼻山","City landmark by the river. Easy walk."],
+["Guilin","Attraction","Longji Rice Terraces","龙脊梯田","Mountain views. Best seen in growing or harvest seasons."],
+["Guilin","Food","Guilin rice noodles","桂林米粉","Round noodles with braised meat and pickles."],
+["Guilin","Food","Beer fish","啤酒鱼","Yangshuo speciality of fish cooked with beer and tomato."]
+];
+let S={start:"2026-12-02",days:[[]],cur:0,own:[]},st={city:"All",cat:"All",q:""};
+try{const r=localStorage.getItem("chinaTrip");if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem("chinaTrip",JSON.stringify(S))}catch(e){}};
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const all=()=>D.map(a=>({city:a[0],cat:a[1],name:a[2],cn:a[3],tip:a[4]})).concat(S.own);
+const cats=["All","Attraction","Restaurant","Food","Shopping"];
+function dl(i){const d=new Date(S.start+"T00:00:00");d.setDate(d.getDate()+i);return"Day "+(i+1)+" · "+(isNaN(d)?"":d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"}))}
+function tabs(){document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x===b));["explore","plan","spend","tips"].forEach(t=>$("p-"+t).classList.toggle("hide",t!==b.dataset.t))})}
+function filters(){
+ const cs=["All"].concat([...new Set(all().map(x=>x.city))]);
+ $("city").innerHTML=cs.map(c=>`<option ${c===st.city?"selected":""}>${esc(c)}</option>`).join("");
+ $("cats").innerHTML=cats.map(c=>`<span class="chip ${c===st.cat?"on":""}" data-c="${c}">${c}</span>`).join("");
+ document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{st.cat=c.dataset.c;filters();list()});
+}
+function dayopts(){$("addday").innerHTML=S.days.map((_,i)=>`<option value="${i}" ${i===S.cur?"selected":""}>Add to ${dl(i)}</option>`).join("")}
+function list(){
+ const q=st.q.toLowerCase();
+ const r=all().filter(x=>(st.city==="All"||x.city===st.city)&&(st.cat==="All"||x.cat===st.cat)&&(!q||(x.name+x.cn+x.tip+x.city).toLowerCase().includes(q)));
+ $("list").innerHTML=r.length?r.map((x,i)=>`<div class="card"><span class="tag">${esc(x.city)} · ${esc(x.cat)}</span><b>${esc(x.name)}</b>${x.cn?`<span class="cn">${esc(x.cn)}</span>`:""}<span class="tip">${esc(x.tip||"")}</span><div class="row"><button class="btn s" data-a="${all().indexOf(x)}">Add to day</button>${x.cn?`<button class="btn s o" data-cp="${esc(x.cn)}">Copy Chinese name</button>`:""}</div></div>`).join(""):`<div class="empty">Nothing matches. Try another city or clear the search.</div>`;
+ document.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{const x=all()[+b.dataset.a];S.days[+$("addday").value].push({name:x.name,cn:x.cn,city:x.city,cat:x.cat,time:"",note:""});S.cur=+$("addday").value;save();plan();b.textContent="Added ✓"});
+ document.querySelectorAll("[data-cp]").forEach(b=>b.onclick=()=>{try{navigator.clipboard.writeText(b.dataset.cp);b.textContent="Copied ✓"}catch(e){b.textContent=b.dataset.cp}});
+}
+function plan(){
+ $("start").value=S.start;
+ $("days").innerHTML=S.days.map((_,i)=>`<span class="chip ${i===S.cur?"on":""}" data-d="${i}">${dl(i)}</span>`).join("")+`<button class="btn s o" id="nd">+ Add day</button><button class="btn s d" id="rd">Remove day</button>`;
+ document.querySelectorAll("[data-d]").forEach(c=>c.onclick=()=>{S.cur=+c.dataset.d;save();plan()});
+ $("nd").onclick=()=>{S.days.push([]);S.cur=S.days.length-1;save();plan()};
+ $("rd").onclick=()=>{if(S.days.length>1&&confirm("Remove this day and its stops?")){S.days.splice(S.cur,1);S.cur=Math.max(0,S.cur-1);save();plan()}};
+ const it=S.days[S.cur];
+ $("items").innerHTML=`<h2>${dl(S.cur)}</h2>`+(it.length?it.map((x,i)=>`<div class="item"><input type="time" value="${x.time||""}" data-t="${i}"><div><b>${esc(x.name)}</b> ${x.cn?`<span class="cn">${esc(x.cn)}</span>`:""} <span class="tip">${esc(x.city||"")}${x.cat?" · "+esc(x.cat):""}</span><input class="nt" placeholder="Notes: booking ref, address, reminders" value="${esc(x.note||"")}" data-n="${i}"><div class="row noprint"><button class="btn s o" data-u="${i}">Up</button><button class="btn s o" data-w="${i}">Down</button><button class="btn s d" data-x="${i}">Remove</button></div></div></div>`).join(""):`<div class="empty">No stops yet. Pick places in Explore or add a custom stop below.</div>`);
+ document.querySelectorAll("[data-t]").forEach(e=>{if(e.type==="time")e.onchange=()=>{it[+e.dataset.t].time=e.value;save()}});
+ document.querySelectorAll("[data-n]").forEach(e=>e.oninput=()=>{it[+e.dataset.n].note=e.value;save()});
+ document.querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>{it.splice(+b.dataset.x,1);save();plan()});
+ document.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>{const i=+b.dataset.u;if(i>0){[it[i-1],it[i]]=[it[i],it[i-1]];save();plan()}});
+ document.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{const i=+b.dataset.w;if(i<it.length-1){[it[i+1],it[i]]=[it[i],it[i+1]];save();plan()}});
+ dayopts();
+}
+$("q").oninput=e=>{st.q=e.target.value;list()};
+$("city").onchange=e=>{st.city=e.target.value;list()};
+$("start").onchange=e=>{S.start=e.target.value||S.start;save();plan()};
+$("addc").onclick=()=>{const v=$("custom").value.trim();if(!v)return;S.days[S.cur].push({name:v,cn:"",city:"",cat:"",time:"",note:""});$("custom").value="";save();plan()};
+$("own").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);S.own.push({name:f.get("name"),cn:f.get("cn"),city:f.get("city"),cat:f.get("cat"),tip:f.get("tip")});save();e.target.reset();filters();list()};
+$("print").onclick=()=>window.print();
+const P=["Kar Wai","Teo","Kar Yi","Kar Lai","Mother","Yee Xuan"],SC=["Food","Transport","Tickets","Hotel","Shopping","Other"];
+if(!S.spend)S.spend={rate:0.6,exp:[]};
+const today=()=>new Date().toISOString().slice(0,10);
+function spend(){
+ const E=S.spend.exp,r=S.spend.rate,m=x=>x.cur==="CNY"?x.amt*r:x.amt,f=n=>"RM "+n.toFixed(2);
+ const tot=E.reduce((a,x)=>a+m(x),0),bc={},pd={},sh={};
+ P.forEach(p=>{pd[p]=0;sh[p]=0});
+ E.forEach(x=>{bc[x.cat]=(bc[x.cat]||0)+m(x);pd[x.paid]+=m(x);x.split.forEach(p=>sh[p]+=m(x)/x.split.length)});
+ const dr=P.map(p=>({p,v:sh[p]-pd[p]})).filter(n=>n.v>0.005),cr=P.map(p=>({p,v:pd[p]-sh[p]})).filter(n=>n.v>0.005),set=[];
+ let i=0,j=0;
+ while(i<dr.length&&j<cr.length){const a=Math.min(dr[i].v,cr[j].v);set.push(`${dr[i].p} pays ${cr[j].p} ${f(a)}`);dr[i].v-=a;cr[j].v-=a;if(dr[i].v<.005)i++;if(cr[j].v<.005)j++}
+ $("rate").value=r;
+ $("sp-out").innerHTML=`<h2>Summary</h2><div class="tools"><div><span class="tip">Total spent</span><div class="big">${f(tot)}</div><span class="tip">¥ ${(tot/r).toFixed(2)}</span></div><div><span class="tip">By category</span>${Object.keys(bc).length?Object.keys(bc).map(k=>`<div>${esc(k)}: <b>${f(bc[k])}</b></div>`).join(""):"<div class='tip'>No expenses yet.</div>"}</div><div><span class="tip">Who owes whom</span>${set.length?set.map(s=>`<div>${esc(s)}</div>`).join(""):"<div class='tip'>All settled.</div>"}</div></div>`+
+ `<h2>Per person</h2><div class="tw"><table><tr><th>Person</th><th>Paid</th><th>Share</th><th>Balance</th></tr>${P.map(p=>{const b=pd[p]-sh[p];return`<tr><td>${esc(p)}</td><td>${f(pd[p])}</td><td>${f(sh[p])}</td><td style="color:${b>=0?"var(--jade)":"var(--per)"}">${b>=0?"gets back ":"owes "}${f(Math.abs(b))}</td></tr>`}).join("")}</table></div>`+
+ `<h2>All expenses</h2>`+(E.length?E.map((x,k)=>({x,k})).reverse().map(({x,k})=>`<div class="ex"><div><b>${x.cur==="CNY"?"¥":"RM "}${x.amt.toFixed(2)}</b> ${esc(x.desc||x.cat)} <span class="tip">${esc(x.cat)} · ${esc(x.date||"")}<br>Paid by ${esc(x.paid)}, split: ${x.split.length===P.length?"everyone":esc(x.split.join(", "))}</span></div><button class="btn s d" data-del="${k}">Delete</button></div>`).join(""):`<div class="empty">Record your first expense above.</div>`);
+ document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{if(confirm("Delete this expense?")){E.splice(+b.dataset.del,1);save();spend()}});
+}
+$("scat").innerHTML=SC.map(c=>`<option>${c}</option>`).join("");
+$("paid").innerHTML=P.map(p=>`<option>${p}</option>`).join("");
+$("split").innerHTML=`<b>Split between:</b>`+P.map(p=>`<label><input type="checkbox" value="${p}" checked> ${p}</label>`).join("");
+$("sdate").value=today();
+$("rate").onchange=e=>{S.spend.rate=+e.target.value||S.spend.rate;save();spend()};
+$("spf").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),sp=[...document.querySelectorAll("#split input:checked")].map(c=>c.value);if(!sp.length){alert("Choose at least one person to split with.");return}
+ S.spend.exp.push({amt:+f.get("amt"),cur:f.get("cur"),cat:f.get("cat"),desc:f.get("desc"),paid:f.get("paid"),date:f.get("date"),split:sp});save();e.target.reset();$("sdate").value=today();spend()};
+tabs();filters();dayopts();list();plan();spend();
+</script></body></html>
